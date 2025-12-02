@@ -1,0 +1,76 @@
+---
+title: "Git Workflow Patterns"
+date: "2024-11-25"
+excerpt: "Common Git workflows and when to use each pattern for team collaboration."
+tags: ["Git", "Workflow", "DevOps"]
+---
+
+# Git Workflow Patterns
+
+## Feature Branch Workflow
+
+**When**: Small teams, simple projects
+
+```bash
+# Create feature branch
+git checkout -b feature/new-feature
+
+# Work and commit
+git add .
+git commit -m "Add new feature"
+
+# Merge back
+git checkout main
+git merge feature/new-feature
+```
+
+## Gitflow
+
+**When**: Release-based projects, multiple versions
+
+Branches:
+- `main`: Production
+- `develop`: Integration
+- `feature/*`: New features
+- `release/*`: Release prep
+- `hotfix/*`: Emergency fixes
+
+## Trunk-Based Development
+
+**When**: CI/CD pipelines, high deployment frequency
+
+- Short-lived feature branches
+- Frequent merges to main
+- Feature flags for incomplete work
+
+## Pull Request Workflow
+
+**When**: Open source, code review culture
+
+1. Fork repository
+2. Create feature branch
+3. Make changes
+4. Submit PR for review
+5. Address feedback
+6. Merge when approved
+
+## Commit Message Convention
+
+```
+type(scope): subject
+
+body
+
+footer
+```
+
+Types: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+
+Example:
+```
+feat(auth): add OAuth2 login
+
+Implements Google and GitHub OAuth providers.
+
+Closes #123
+```

@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* The Ether - Light Mode */
+    --background: 240 10% 98%;
+    --foreground: 240 10% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 5%;
+
+    --primary: 240 10% 5%;
+    --primary-foreground: 240 10% 98%;
+
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 10% 5%;
+
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 45%;
+
+    --accent: 240 5% 92%;
+    --accent-foreground: 240 10% 5%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 240 10% 5%;
+
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 240 6% 10% / 0.05;
+    --glow: 240 10% 50% / 0.1;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* The Void - Dark Mode */
+    --background: 240 10% 3%;
+    --foreground: 240 5% 85%;
+
+    --card: 240 8% 6%;
+    --card-foreground: 240 5% 85%;
+
+    --primary: 240 5% 85%;
+    --primary-foreground: 240 10% 3%;
+
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 240 5% 85%;
+
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 4% 55%;
+
+    --accent: 240 6% 15%;
+    --accent-foreground: 240 5% 85%;
+
+    --border: 240 6% 15%;
+    --input: 240 6% 15%;
+    --ring: 240 5% 85%;
+
+    --glass-bg: 240 8% 6% / 0.6;
+    --glass-border: 240 5% 85% / 0.1;
+    --glow: 240 5% 85% / 0.15;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-500;
+    font-family: var(--font-mono);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px hsl(var(--glow));
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent;
+  }
+}

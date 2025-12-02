@@ -1,0 +1,148 @@
+---
+title: "Quantum Notes - Graph-Based Knowledge System"
+date: "2024-06-20"
+excerpt: "A knowledge management system built on graph theory, connecting ideas like neurons in a digital brain."
+tags: ["TypeScript", "Next.js", "Neo4j", "D3.js", "Graph Database"]
+coverImage: "/images/quantum-notes.jpg"
+status: "Completed"
+github: "https://github.com/username/quantum-notes"
+demo: "https://quantum-notes.app"
+---
+
+# Quantum Notes
+
+A second brain for the digital age, where notes connect and grow like neural pathways.
+
+## The Problem
+
+Traditional note-taking apps organize information hierarchically (folders and files) or linearly (chronological). But human thought is neither—it's a web of interconnected ideas.
+
+## The Solution
+
+Quantum Notes treats every note as a node in a knowledge graph. Ideas link to each other based on:
+
+- Explicit connections (user-defined links)
+- Implicit connections (shared tags, similar content)
+- Emergent connections (AI-discovered relationships)
+
+## Architecture
+
+### Graph Database (Neo4j)
+
+```cypher
+// Create a note
+CREATE (n:Note {
+  id: randomUUID(),
+  title: "React Server Components",
+  content: "...",
+  created: datetime()
+})
+
+// Create connections
+MATCH (a:Note {title: "React Server Components"})
+MATCH (b:Note {title: "Next.js App Router"})
+CREATE (a)-[:RELATES_TO {strength: 0.9}]->(b)
+```
+
+### Frontend Visualization
+
+Interactive graph visualization using D3.js and WebGL:
+
+```typescript
+const ForceGraph: React.FC<GraphProps> = ({ nodes, edges }) => {
+  const simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(edges).distance(100))
+    .force("charge", d3.forceManyBody().strength(-300))
+    .force("center", d3.forceCenter(width / 2, height / 2));
+
+  return (
+    <svg width={width} height={height}>
+      <g className="edges">
+        {edges.map(edge => (
+          <line
+            key={edge.id}
+            x1={edge.source.x}
+            y1={edge.source.y}
+            x2={edge.target.x}
+            y2={edge.target.y}
+          />
+        ))}
+      </g>
+      <g className="nodes">
+        {nodes.map(node => (
+          <circle
+            key={node.id}
+            cx={node.x}
+            cy={node.y}
+            r={node.size}
+            onClick={() => openNote(node.id)}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+};
+```
+
+## Key Features
+
+### 1. Bidirectional Links
+
+Every link works both ways. When you link Note A to Note B, both notes know about each other.
+
+### 2. Graph Queries
+
+Find notes using graph patterns:
+
+```cypher
+// Find notes connected to "AI" within 2 hops
+MATCH path = (start:Note {title: "AI"})-[*1..2]-(connected:Note)
+RETURN DISTINCT connected
+ORDER BY LENGTH(path)
+```
+
+### 3. Emergent Insights
+
+AI analyzes your notes to suggest connections you haven't made:
+
+- Similar concepts across different areas
+- Gaps in your knowledge graph
+- Clusters of related ideas
+
+### 4. Temporal Views
+
+Watch how your knowledge evolves over time:
+
+- Time-lapse of graph growth
+- Track when connections were made
+- See seasonal patterns in thinking
+
+## Technical Stack
+
+- **Frontend**: Next.js 15, TypeScript, D3.js
+- **Backend**: Node.js, GraphQL
+- **Database**: Neo4j (graph), PostgreSQL (metadata)
+- **Search**: Elasticsearch with vector embeddings
+- **AI**: OpenAI embeddings for similarity
+
+## Performance
+
+- **Graph Query**: < 100ms for 10K nodes
+- **Visualization**: 60 FPS with 1K visible nodes
+- **Search**: < 50ms full-text + semantic
+
+## Impact
+
+>  "Quantum Notes changed how I learn. Instead of isolated facts, I now see the connections between everything I know."
+> — Beta User
+
+## Open Source
+
+The core engine is MIT licensed. The hosted version includes additional features like AI suggestions and real-time collaboration.
+
+## What's Next
+
+- [ ] Mobile apps (iOS, Android)
+- [ ] Real-time collaboration
+- [ ] Plugin ecosystem
+- [ ] Self-hosted option (Docker)

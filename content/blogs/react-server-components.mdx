@@ -1,0 +1,164 @@
+---
+title: "Understanding React Server Components"
+date: "2024-11-20"
+excerpt: "A deep dive into React Server Components: how they work, when to use them, and why they're changing the way we build React applications."
+tags: ["React", "Server Components", "Web Development", "Architecture"]
+readTime: "15 min"
+---
+
+React Server Components (RSC) represent one of the most significant shifts in how we build React applications. Let's break down what they are and why they matter.
+
+## What Are Server Components?
+
+Server Components are React components that render exclusively on the server. Unlike traditional React components that run on both server (for SSR) and client (for hydration), Server Components never ship JavaScript to the browser.
+
+```jsx
+// This is a Server Component (default in Next.js App Router)
+async function UserProfile({ userId }) {
+  // Direct database access - this code never reaches the client
+  const user = await db.users.findById(userId);
+  
+  return (
+    <div>
+      <h1>{user.name}</h1>
+      <p>{user.bio}</p>
+    </div>
+  );
+}
+```
+
+## The Benefits
+
+### Zero JavaScript Overhead
+
+The biggest advantage? Server Components send zero JavaScript to the client. This means:
+
+- Smaller bundle sizes
+- Faster initial page loads
+- Better performance on low-end devices
+
+### Direct Backend Access
+
+Server Components can directly access:
+
+- Databases
+- File systems
+- Backend services
+- Environment variables
+
+No need for API routes or data fetching libraries.
+
+### Automatic Code Splitting
+
+React automatically splits Server Components, sending only what's needed for each part of the UI.
+
+## Client Components
+
+You still need Client Components for interactivity:
+
+```jsx
+'use client';
+
+import { useState } from 'react';
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <button onClick={() => setCount(count + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+```
+
+The `'use client'` directive marks this component for client-side rendering.
+
+## The Mental Model
+
+Think of your React app in layers:
+
+1. **Server Components** - The outer shell, fetching data
+2. **Client Components** - Interactive leaves, handling user input
+3. **Server Components as children** - Can be passed to Client Components
+
+```jsx
+// Server Component
+async function Page() {
+  const posts = await fetchPosts();
+  
+  return (
+    <Layout>
+      {/* Client Component for interactivity */}
+      <SearchBar>
+        {/* Server Component as children */}
+        <PostList posts={posts} />
+      </SearchBar>
+    </Layout>
+  );
+}
+```
+
+## Common Patterns
+
+### Data Fetching
+
+```jsx
+// ✅ Good - Fetch in Server Component
+async function BlogPost({ slug }) {
+  const post = await getPost(slug);
+  return <Article post={post} />;
+}
+
+// ❌ Avoid - Fetching in Client Component
+'use client';
+function BlogPost({ slug }) {
+  const [post, setPost] = useState(null);
+  useEffect(() => {
+    getPost(slug).then(setPost);
+  }, [slug]);
+  // ...
+}
+```
+
+### Composition
+
+```jsx
+// Server Component composes Client + Server
+async function Dashboard() {
+  const user = await getCurrentUser();
+  const stats = await getStats();
+  
+  return (
+    <>
+      {/* Client Component */}
+      <InteractiveChart data={stats} />
+      
+      {/* Server Component */}
+      <UserProfile user={user} />
+    </>
+  );
+}
+```
+
+## Streaming and Suspense
+
+Server Components work beautifully with Suspense for progressive rendering:
+
+```jsx
+<Suspense fallback={<Skeleton />}>
+  <SlowServerComponent />
+</Suspense>
+```
+
+The page starts rendering immediately, streaming in components as they become ready.
+
+## The Future
+
+Server Components aren't just a Next.js feature—they're part of React itself. As the ecosystem matures, we'll see:
+
+- More frameworks adopting RSC
+- Better developer tools
+- New patterns and best practices
+
+The mental shift from "everything is client-side" to "server-first, client when needed" might feel challenging at first. But once it clicks, you'll wonder how you ever built React apps any other way.

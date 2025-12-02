@@ -1,0 +1,71 @@
+---
+title: "Next.js 15 App Router Patterns"
+date: "2024-12-02"
+excerpt: "Everything you need to know about the Next.js App Router: layouts, server components, streaming, and more."
+tags: ["Next.js", "React", "Web Development"]
+readTime: "10 min"
+---
+
+Next.js 15 with the App Router represents a fundamental shift in how we think about React applications. Let's explore the key patterns.
+
+## Server Components by Default
+
+Every component in the `app` directory is a Server Component by default. This means:
+
+- Zero JavaScript sent to the client for these components
+- Direct database access
+- Better performance and SEO
+
+```tsx
+// This runs on the server only
+export default async function Page() {
+  const data = await db.query('SELECT * FROM posts');
+  return <PostList posts={data} />;
+}
+```
+
+## Client Components
+
+Add `"use client"` when you need:
+
+- Event handlers
+- Browser APIs
+- React hooks (useState, useEffect, etc.)
+
+```tsx
+"use client";
+
+import { useState } from 'react';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+```
+
+## Layouts and Templates
+
+Layouts persist across navigation and maintain state:
+
+```tsx
+export default function DashboardLayout({ children }) {
+  return (
+    <div>
+      <Sidebar />
+      {children}
+    </div>
+  );
+}
+```
+
+## The Future is Streaming
+
+With Suspense boundaries, you can stream content as it becomes available:
+
+```tsx
+<Suspense fallback={<Skeleton />}>
+  <SlowComponent />
+</Suspense>
+```
+
+The App Router is more than a new routing system—it's a new way of building web applications.

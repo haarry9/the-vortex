@@ -1,0 +1,58 @@
+---
+title: "Building a RAG Pipeline from Scratch"
+date: "2024-11-28"
+excerpt: "A deep dive into Retrieval-Augmented Generation: when to use it, how to build it, and why it matters more than ever."
+tags: ["AI", "RAG", "Tutorial", "Python"]
+readTime: "12 min"
+---
+
+Retrieval-Augmented Generation (RAG) has become the go-to pattern for building LLM applications that need to work with private or up-to-date information. Let's explore how to build one from the ground up.
+
+## Why RAG?
+
+Large Language Models are trained on static datasets with knowledge cutoffs. They can't access your private documents, recent news, or domain-specific information. RAG solves this by:
+
+1. **Retrieving** relevant context from your custom knowledge base
+2. **Augmenting** the LLM prompt with this context
+3. **Generating** responses grounded in your specific data
+
+## The Architecture
+
+```python
+class RAGPipeline:
+    def __init__(self, embeddings_model, llm, vector_store):
+        self.embeddings = embeddings_model
+        self.llm = llm
+        self.vector_store = vector_store
+    
+    def query(self, question: str, k: int = 5):
+        # 1. Embed the question
+        query_embedding = self.embeddings.embed(question)
+        
+        # 2. Retrieve similar documents
+        docs = self.vector_store.similarity_search(query_embedding, k=k)
+        
+        # 3. Build context from retrieved docs
+        context = "\n\n".join([doc.content for doc in docs])
+        
+        # 4. Generate response
+        prompt = f"Context: {context}\n\nQuestion: {question}\n\nAnswer:"
+        return self.llm.generate(prompt)
+```
+
+## Vector Stores
+
+The heart of RAG is the vector database. Popular options:
+
+- **Pinecone**: Managed, scalable, easy to use
+- **Weaviate**: Open-source, GraphQL API
+- **FAISS**: Fast, local, great for prototyping
+
+## Best Practices
+
+1. **Chunk intelligently**: Don't just split by character count
+2. **Hybrid search**: Combine semantic and keyword search
+3. **Reranking**: Use a reranker model to improve relevance
+4. **Metadata filtering**: Enable precise retrieval
+
+RAG isn't just a technique—it's a paradigm shift in how we build AI applications.
