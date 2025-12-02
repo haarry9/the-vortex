@@ -13,6 +13,15 @@ export default {
       },
     },
     extend: {
+      height: {
+        'header': '70px',
+      },
+      spacing: {
+        'hud-gap': '40px',
+      },
+      maxWidth: {
+        'hud': '1600px',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

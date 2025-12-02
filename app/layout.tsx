@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Playfair_Display, JetBrains_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Dock } from "@/components/layout/Dock";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
     subsets: ["latin"],
+    weight: ["300", "400", "500", "600", "700"],
     variable: "--font-serif",
 });
 
-const jetbrains = JetBrains_Mono({
+const geist = Geist_Mono({
     subsets: ["latin"],
     variable: "--font-mono",
 });
@@ -27,7 +28,7 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body
-                className={`${playfair.variable} ${jetbrains.variable} font-mono antialiased bg-background text-foreground transition-colors duration-500`}
+                className={`${cormorant.variable} ${geist.variable} font-mono antialiased bg-background text-foreground transition-colors duration-500`}
             >
                 <Providers>
                     <div className="min-h-screen w-full">
